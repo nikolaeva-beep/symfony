@@ -1,4 +1,4 @@
-# Atelier — formations en ligne
+# GENA — formations en ligne
 
 Site Symfony 8.1 pour un centre de formation en ligne : catalogue filtrable, actualités, comptes membres, avis et administration.
 

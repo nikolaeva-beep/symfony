@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Les nouvelles de GENA{% endblock %}
+{% block body %}
+<section class="page-hero page-hero-pink"><span class="eyebrow">LE JOURNAL DE GENA</span><h1>Des histoires<br>qui <em>inspirent.</em></h1><p>Les coulisses, les idées et les petites nouvelles de notre communauté créative.</p></section>
+<section class="section news-list-section">
+    <h2 class="news-list-heading">Nos dernières actualités</h2>
+    <div class="news-list-grid">
+        {% for item in news %}
+            {% set dialogId = 'news-dialog-' ~ item.id %}
+            {% set titleId = 'news-dialog-title-' ~ item.id %}
+            <article class="news-card" id="news-card-{{ item.id }}">
+                <div class="news-card-icon">
+                    {% if item.image %}
+                        <img class="news-card-image" src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+                    {% else %}
+                        <span class="news-card-icon-placeholder" aria-hidden="true">G</span>
+                    {% endif %}
+                </div>
+                <div class="news-card-body">
+                    <h2 class="news-card-title">{{ item.name }} - <time class="news-card-date" datetime="{{ item.createdAt|date('c') }}">{{ item.createdAt|date('d/m/Y') }}</time></h2>
+                    <p class="news-card-excerpt">{{ item.content|nl2br }}</p>
+                    <div class="news-card-footer">
+                        <span class="news-modal-caption">Fenêtre modale</span>
+                        <a class="news-dialog-trigger" href="{{ path('news_show', {slug: item.slug}) }}" data-news-dialog="{{ dialogId }}" aria-haspopup="dialog">Lire la suite...</a>
+                    </div>
+                </div>
+                <dialog class="news-dialog" id="{{ dialogId }}" aria-labelledby="{{ titleId }}">
+                    <div class="news-dialog-header">
+                        <span class="news-modal-caption">Fenêtre modale</span>
+                        <button class="news-dialog-close" type="button" aria-label="Close" data-news-dialog-close>×</button>
+                    </div>
+                    <h2 id="{{ titleId }}">{{ item.name }}</h2>
+                    <time class="news-dialog-date" datetime="{{ item.createdAt|date('c') }}">{{ item.createdAt|date('d/m/Y') }}</time>
+                    {% if item.image %}<img class="news-dialog-image" src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">{% else %}<div class="news-dialog-image-placeholder" aria-hidden="true">GENA</div>{% endif %}
+                    <div class="news-dialog-content">{{ item.content|nl2br }}</div>
+                    <button class="button button-outline news-dialog-close-text" type="button" data-news-dialog-close>Close</button>
+                </dialog>
+            </article>
+        {% else %}
+            <div class="empty-state"><p>Pas encore d'actualités. Revenez bientôt !</p></div>
+        {% endfor %}
+    </div>
+    {% include 'partials/pagination.html.twig' with {route: 'news_index', query: {}, page: page, pages: pages} %}
+</section>
+{% endblock %}

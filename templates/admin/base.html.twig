@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Administration — GENA{% endblock %}</title><link rel="stylesheet" href="{{ asset('styles.css') }}?v=7"><script src="{{ asset('site.js') }}?v=2" defer></script></head>
+<body class="admin-body">
+<aside class="admin-sidebar" aria-label="Navigation administrateur">
+    {% include 'admin/partials/_sidebar.html.twig' %}
+</aside>
+{% set sectionName %}{% block section_name %}Administration{% endblock %}{% endset %}
+<div class="admin-workspace">
+    {% include 'admin/partials/_topbar.html.twig' with {sectionName: sectionName} %}
+    <main class="admin-main">
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}<div class="flash flash-{{ type }}" role="status">{{ message }}</div>{% endfor %}
+        {% endfor %}
+        {% block admin_body %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — GENA{% endblock %}
+{% block body %}
+<section class="auth-section"><div class="auth-aside"><span class="eyebrow">BON RETOUR PARMI NOUS</span><h1>On reprend<br>là où vous <em>en étiez.</em></h1><p>Vos idées et vos formations vous attendent.</p></div><div class="form-card auth-card"><h2>Connexion</h2><p>Ravi de vous retrouver.</p>{% if error %}<div class="flash flash-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}"><label for="username">Adresse e-mail</label><input id="username" type="email" name="_username" value="{{ lastUsername }}" autocomplete="email" required autofocus><label for="password">Mot de passe</label><input id="password" type="password" name="_password" autocomplete="current-password" required><button class="button button-dark button-full" type="submit">Me connecter ↗</button></form><p class="auth-switch">Pas encore de compte ? <a href="{{ path('app_register') }}">Inscrivez-vous</a></p></div></section>
+{% endblock %}

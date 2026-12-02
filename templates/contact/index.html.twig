@@ -1,0 +1,6 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nous contacter — GENA{% endblock %}
+{% block body %}
+<section class="page-hero page-hero-yellow"><span class="eyebrow">UNE QUESTION, UNE IDÉE ?</span><h1>On aime<br><em>vous lire.</em></h1><p>Votre prochain projet commence peut-être par une conversation.</p></section>
+<section class="section contact-layout"><div class="contact-note"><h2>Un mot suffit<br>pour commencer.</h2><p>Choisissez la personne que vous souhaitez contacter. Votre message lui sera transmis par e-mail.</p></div><div class="form-card">{% if form.vars.errors|length %}<div class="form-errors">{{ form_errors(form) }}</div>{% endif %}{{ form_start(form) }}{{ form_widget(form) }}<button class="button button-dark" type="submit">Envoyer mon message ↗</button>{{ form_end(form) }}</div></section>
+{% endblock %}

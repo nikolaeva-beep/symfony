@@ -1,0 +1,5 @@
+{% extends 'base.html.twig' %}
+{% block title %}Créer un compte — GENA{% endblock %}
+{% block body %}
+<section class="auth-section"><div class="auth-aside"><span class="eyebrow">LA CURIOSITÉ EST UN BON DÉBUT</span><h1>Votre prochaine<br>idée commence <em>ici.</em></h1><p>Créez un compte pour partager vos avis et garder une trace de vos découvertes.</p></div><div class="form-card auth-card"><h2>Rejoindre GENA</h2><p>Un nouveau chapitre commence.</p>{{ form_start(registrationForm) }}{{ form_widget(registrationForm) }}<button class="button button-dark button-full" type="submit">Créer mon compte ↗</button>{{ form_end(registrationForm) }}<p class="auth-switch">Déjà membre ? <a href="{{ path('app_login') }}">Connectez-vous</a></p></div></section>
+{% endblock %}

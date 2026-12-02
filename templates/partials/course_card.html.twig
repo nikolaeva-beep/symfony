@@ -1,0 +1,13 @@
+{% import 'macros/course.html.twig' as course_media %}
+<article class="course-card">
+    <a class="course-image course-color-{{ loop.index0 % 4 }}" href="{{ path('course_show', {slug: course.slug}) }}" aria-label="Découvrir {{ course.title }}">
+        <img class="course-image-photo" src="{{ course_media.image_url(course)|trim }}" alt="" loading="lazy">
+        {% if course.category %}<span class="card-tag">{{ course.category.name }}</span>{% endif %}
+    </a>
+    <div class="course-card-body">
+        <div class="course-meta"><span>{{ course.duration }}</span><span>{{ course.level ? course.level.name : 'Tous niveaux' }}</span></div>
+        <h3><a href="{{ path('course_show', {slug: course.slug}) }}">{{ course.title }}</a></h3>
+        <p>{{ course.summary }}</p>
+        <div class="course-card-bottom"><span class="course-price">{{ course.price == 0 ? 'Gratuit' : course.price ~ ' €' }}</span><a class="round-arrow" href="{{ path('course_show', {slug: course.slug}) }}" aria-label="Découvrir {{ course.title }}">↗</a></div>
+    </div>
+</article>

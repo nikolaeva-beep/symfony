@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Les formations — GENA{% endblock %}
+{% block body %}
+<section class="page-hero page-hero-green"><span class="eyebrow">APPRENDRE, À VOTRE FAÇON</span><h1>Des idées à la<br><em>réalité.</em></h1><p>Des formations pensées pour éveiller votre curiosité et vous faire progresser, un projet à la fois.</p></section>
+<section class="section catalog-section">
+    <div class="filter-row"><span class="eyebrow">EXPLORER PAR SUJET</span><div class="filter-list">
+        <a class="filter-pill {{ selectedCategory is null ? 'active' : '' }}" href="{{ path('course_index') }}">Tout voir</a>
+        {% for category in categories %}<a class="filter-pill {{ selectedCategory and selectedCategory.id == category.id ? 'active' : '' }}" href="{{ path('course_index', {category: category.slug}) }}">{{ category.name }}</a>{% endfor %}
+    </div></div>
+    <div class="card-grid">{% for course in courses %}{% include 'partials/course_card.html.twig' with {course: course} %}{% else %}<div class="empty-state"><h3>Aucune formation pour le moment.</h3><p>Essayez une autre catégorie ou repassez bientôt.</p></div>{% endfor %}</div>
+    {% include 'partials/pagination.html.twig' with {route: 'course_index', query: selectedCategory ? {category: selectedCategory.slug} : {}, page: page, pages: pages} %}
+</section>
+{% endblock %}

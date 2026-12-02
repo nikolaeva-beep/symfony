@@ -1,0 +1,6 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Administration — GENA{% endblock %}
+{% block admin_body %}
+<span class="eyebrow">ESPACE ADMINISTRATEUR</span><h1>Bonjour, {{ app.user.firstName }}.</h1><p class="muted-copy">Voici ce qui se passe chez GENA.</p>
+<div class="admin-stat-grid"><a class="admin-stat" href="{{ path('admin_courses') }}"><span>FORMATIONS</span><strong>{{ courseCount }}</strong><small>Gérer le catalogue ↗</small></a><a class="admin-stat" href="{{ path('admin_news') }}"><span>ACTUALITÉS</span><strong>{{ newsCount }}</strong><small>Gérer les actualités ↗</small></a><a class="admin-stat" href="{{ path('admin_users') }}"><span>MEMBRES</span><strong>{{ userCount }}</strong><small>Gérer les membres ↗</small></a><a class="admin-stat" href="{{ path('admin_comments') }}"><span>AVIS</span><strong>{{ commentCount }}</strong><small>Modérer les avis ↗</small></a></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}{{ item.id ? "Modifier l'actualité" : 'Nouvelle actualité' }} — Administration GENA{% endblock %}
+{% block admin_body %}
+<a class="text-link" href="{{ path('admin_news') }}">← Actualités</a><span class="eyebrow admin-eyebrow">LE JOURNAL D'ATELIER</span><h1>{{ item.id ? "Modifier l'actualité" : 'Nouvelle actualité' }}</h1><div class="form-card admin-form">{{ form_start(form) }}{{ form_widget(form) }}<button class="button button-dark">Enregistrer l'actualité ↗</button>{{ form_end(form) }}</div>
+{% endblock %}

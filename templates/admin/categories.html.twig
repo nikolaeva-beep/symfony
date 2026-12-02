@@ -1,0 +1,8 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Catégories — Administration GENA{% endblock %}
+{% block admin_body %}
+<div class="admin-page-heading"><div><span class="eyebrow">CATALOGUE</span><h1>Catégories</h1></div><a class="button button-dark" href="{{ path('admin_category_new') }}">+ Ajouter une catégorie</a></div>
+<div class="table-wrap"><table><thead><tr><th>Catégorie</th><th>Description</th><th>Cours</th><th>Actions</th></tr></thead><tbody>
+{% for category in categories %}<tr><td><strong>{{ category.name }}</strong></td><td>{{ category.description|default('—') }}</td><td>{{ category.courses|length }}</td><td class="table-actions"><a class="text-link" href="{{ path('admin_category_edit', {id: category.id}) }}">Modifier</a>{% if category.courses|length == 0 %}<form method="post" action="{{ path('admin_category_delete', {id: category.id}) }}" onsubmit="return confirm('Supprimer cette catégorie ?')"><input type="hidden" name="_token" value="{{ csrf_token('delete-category-' ~ category.id) }}"><button class="text-button text-danger">Supprimer</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="4">Aucune catégorie. Ajoutez-en une pour organiser les formations.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

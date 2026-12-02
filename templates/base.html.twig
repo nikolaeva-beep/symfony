@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1f5f9">
+    <title>{% block title %}GENA — apprendre, créer, avancer{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('styles.css') }}?v=7">
+    <script src="{{ asset('site.js') }}?v=2" defer></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ path('home') }}"><span class="brand-mark">G</span><span>GENA</span></a>
+        <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Ouvrir le menu">☰</button>
+        <nav class="main-nav" id="primary-navigation" aria-label="Navigation principale">
+            <a href="{{ path('home') }}">Home</a>
+            <a href="{{ path('course_index') }}">Courses</a>
+            <a href="{{ path('news_index') }}">News</a>
+            <a href="{{ path('contact') }}">Contact</a>
+        </nav>
+        <div class="header-actions">
+            {% if app.user %}
+                <details class="account-menu">
+                    <summary>
+                        {% if app.user.avatar %}<img class="account-avatar" src="{{ app.user.avatar }}" alt="">{% else %}<span class="account-avatar account-avatar-placeholder">{{ app.user.firstName|first|upper }}</span>{% endif %}
+                        <span class="account-name">{{ app.user.firstName }}</span><span aria-hidden="true">⌄</span>
+                    </summary>
+                    <div class="account-dropdown">
+                        <a href="{{ path('profile_show') }}">Mon profil</a>
+                        <a href="{{ path('profile_edit') }}">Modifier mes informations</a>
+                        <a href="{{ path('profile_password') }}">Changer mon mot de passe</a>
+                        {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('admin_index') }}">Administration</a>{% endif %}
+                        <a class="account-logout" href="{{ path('app_logout') }}">Déconnexion</a>
+                    </div>
+                </details>
+            {% else %}
+                <a class="header-login" href="{{ path('app_login') }}">Connexion</a>
+                <a class="button button-small button-dark" href="{{ path('app_register') }}">S'inscrire</a>
+            {% endif %}
+        </div>
+    </header>
+    <main>
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}<div class="flash flash-{{ type }}" role="status">{{ message }}</div>{% endfor %}
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <a class="brand brand-light" href="{{ path('home') }}"><span class="brand-mark">G</span><span>GENA</span></a>
+        <p>Des idées qui grandissent. Des savoir-faire qui se partagent.</p>
+        <div class="footer-links"><a href="{{ path('course_index') }}">Formations</a><a href="{{ path('news_index') }}">Actualités</a><a href="{{ path('contact') }}">Nous contacter</a><a href="{{ path('contact') }}">Écrire à GENA ↗</a></div>
+        <div class="footer-social" aria-label="Réseaux sociaux"><span>Suivez votre curiosité.</span><a href="{{ path('news_index') }}">Le journal de GENA ↗</a></div>
+        <small>© {{ "now"|date("Y") }} GENA. Apprendre à votre rythme.</small>
+    </footer>
+</body>
+</html>

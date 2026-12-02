@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% block title %}GENA — apprendre, créer, avancer{% endblock %}
+{% block body %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> COURS DE DESSIN EN LIGNE</span>
+        <h1>Le dessin<br>vous va <em>si bien.</em></h1>
+        <p class="hero-intro">Crayon, couleur et illustration : des cours guidés pour apprendre les bases et créer vos propres œuvres.</p>
+        <div class="hero-actions"><a class="button button-dark" href="{{ path('course_index') }}">Explorer les cours de dessin <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ path('news_index') }}">Les nouvelles de GENA</a></div>
+        <div class="hero-note"><span class="avatar-stack"><img src="{{ asset('images/image5.jfif') }}" alt=""><img src="{{ asset('images/image6.jfif') }}" alt=""><img src="{{ asset('images/image7.jfif') }}" alt=""></span><span>À vous le prochain trait.</span></div>
+    </div>
+    <div class="hero-art"><img src="{{ asset('images/main.avif') }}" alt="Une artiste tient ses pinceaux devant ses peintures"></div>
+    <div class="hero-index">01 <span></span> APPRENDRE À DESSINER</div>
+</section>
+
+<section class="benefits-section">
+    <div class="section-heading"><div><span class="eyebrow">LE PLAISIR DE CRÉER</span><h2>Un crayon. Une idée.<br>Et vous, <em>en mouvement.</em></h2></div><p>Des techniques accessibles et des projets guidés pour progresser, un dessin après l'autre.</p></div>
+    <div class="benefit-grid">
+        <article class="benefit-card"><img class="benefit-photo" src="{{ asset('images/ligne.avif') }}" alt="Étude des lignes et du geste au crayon" loading="lazy"><h3>Les bases du trait</h3><p>Apprenez les formes, les proportions et les ombres avec des exercices progressifs.</p></article>
+        <article class="benefit-card"><img class="benefit-photo" src="{{ asset('images/colour.avif') }}" alt="Crayons de couleur et nuancier pour expérimenter" loading="lazy"><h3>La couleur en pratique</h3><p>Explorez les mélanges et les matières en réalisant vos premières compositions.</p></article>
+        <article class="benefit-card"><img class="benefit-photo" src="{{ asset('images/style.avif') }}" alt="Une artiste peint un portrait pour développer son style" loading="lazy"><h3>Votre style à vous</h3><p>Testez plusieurs techniques, partagez vos créations et développez votre regard.</p></article>
+    </div>
+</section>
+
+<section class="section section-courses">
+    <div class="section-heading"><div><span class="eyebrow">LES COURS DE GENA</span><h2>Trouvez votre prochain <em>sujet à dessiner.</em></h2></div><a class="text-link" href="{{ path('course_index') }}">Tous les cours <span>↗</span></a></div>
+    <div class="card-grid">
+        {% for course in courses %}{% include 'partials/course_card.html.twig' with {course: course} %}{% else %}<div class="empty-state"><p>Les premières formations arrivent bientôt.</p><a class="text-link" href="{{ path('course_index') }}">Voir le catalogue →</a></div>{% endfor %}
+    </div>
+</section>
+<section class="quote-band"><span class="quote-mark">“</span><p>Chaque dessin commence par un trait. <em>Le vôtre commence ici.</em></p><span class="quote-caption">APPRENEZ À DESSINER À VOTRE RYTHME</span></section>
+<section class="section section-news">
+    <div class="section-heading"><div><span class="eyebrow">LE JOURNAL DE GENA</span><h2>Des nouvelles qui <em>inspirent vos créations.</em></h2></div><a class="text-link" href="{{ path('news_index') }}">Toutes les actualités <span>↗</span></a></div>
+    <div class="news-grid">
+        {% for item in news %}<a class="news-preview" href="{{ path('news_show', {slug: item.slug}) }}"><span class="news-date">{{ item.createdAt|date('d.m.Y') }} <span>↗</span></span><h3>{{ item.name }}</h3><p>{{ item.content|striptags|slice(0, 130) }}{% if item.content|length > 130 %}…{% endif %}</p></a>{% else %}<div class="empty-state"><p>Pas encore de nouvelles. Revenez bientôt !</p></div>{% endfor %}
+    </div>
+</section>
+{% endblock %}

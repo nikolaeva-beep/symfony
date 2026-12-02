@@ -1,0 +1,11 @@
+{% macro image_url(course) %}
+    {% set images = {
+        'design-creatif': 'images/course-2.jpg',
+        'design': 'images/course-2.jpg',
+        'dessins-au-crayon': 'images/course-3.jpg',
+        'peinture': 'images/photo-1597274303632-880ef8660375.avif',
+        'illustration': 'images/personage.avif',
+        'croquis-urbain': 'images/city.avif'
+    } %}
+    {{ course.image ?: asset(images[course.category.slug]|default('images/course-cover.jpg')) }}
+{% endmacro %}

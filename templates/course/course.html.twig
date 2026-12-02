@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% import 'macros/course.html.twig' as course_media %}
+{% block title %}{{ course.title }} — GENA{% endblock %}
+{% block body %}
+<div class="breadcrumbs"><a href="{{ path('home') }}">Accueil</a><span>/</span><a href="{{ path('course_index') }}">Formations</a><span>/</span><span>{{ course.title }}</span></div>
+<section class="course-detail-hero"><div><span class="eyebrow">{{ course.category.name }} · {{ course.duration }}</span><h1>{{ course.title }}</h1><p>{{ course.summary }}</p><div class="detail-chips"><span>{{ course.level.name }}</span><span title="{{ course.level.description }}">Prérequis ⓘ</span><span>{{ averageRating is not null ? '★ '~averageRating~' / 5' : 'Nouveau cours' }}</span></div><small>Ajouté le {{ course.createdAt|date('d.m.Y') }}</small></div><div class="detail-cover course-color-1"><img src="{{ course_media.image_url(course)|trim }}" alt="{{ course.image ? course.title : 'Illustration de formation en ligne' }}"></div></section>
+<section class="section detail-section">
+    <div class="tabs" role="tablist" aria-label="Contenu de la formation">
+        <button class="tab-button" id="tab-profile" role="tab" aria-selected="false" aria-controls="panel-profile" data-tab="panel-profile" tabindex="-1">Profile</button>
+        <button class="tab-button" id="tab-detail" role="tab" aria-selected="false" aria-controls="panel-detail" data-tab="panel-detail" tabindex="-1">Détail</button>
+        <button class="tab-button active" id="tab-comments" role="tab" aria-selected="true" aria-controls="panel-comments" data-tab="panel-comments" tabindex="0">Commentaires</button>
+        <button class="tab-button" id="tab-write-comment" role="tab" aria-selected="false" aria-controls="panel-write-comment" data-tab="panel-write-comment" tabindex="-1">Postez un commentaire</button>
+    </div>
+    <div class="tab-panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+        <div class="prose"><span class="eyebrow">VOTRE FORMATION</span><h2>{{ course.title }}</h2><p>{{ course.summary }}</p><dl class="course-facts"><div><dt>Catégorie</dt><dd>{{ course.category.name }}</dd></div><div><dt>Niveau</dt><dd>{{ course.level.name }}</dd></div><div><dt>Prérequis</dt><dd title="{{ course.level.description }}">{{ course.level.description }}</dd></div><div><dt>Durée</dt><dd>{{ course.duration }}</dd></div><div><dt>Prix</dt><dd>{{ course.price == 0 ? 'Gratuit' : course.price ~ ' €' }}</dd></div></dl></div>
+        <aside class="enroll-card"><span class="eyebrow">VOTRE PROCHAINE ÉTAPE</span><strong>{{ course.price == 0 ? 'Gratuit' : course.price ~ ' €' }}</strong><p>Apprenez à votre rythme, avec un programme pensé pour passer à la pratique.</p>{% if course.program %}<a class="button button-dark" href="{{ course.program }}" target="_blank" rel="noopener noreferrer">Consulter le programme PDF ↗</a>{% else %}<a class="button button-dark" href="{{ path('app_register') }}">Créer mon compte ↗</a>{% endif %}</aside>
+    </div>
+    <div class="tab-panel" id="panel-detail" role="tabpanel" aria-labelledby="tab-detail" hidden>
+        <div class="prose"><h2>Niveau et prérequis</h2><p><strong>Niveau :</strong> {{ course.level.name }}</p><p><strong>Prérequis :</strong> {{ course.level.description }}</p><h2>À propos de la formation</h2><p>{{ course.description|nl2br }}</p></div>
+    </div>
+    <div class="tab-panel active" id="panel-comments" role="tabpanel" aria-labelledby="tab-comments" tabindex="0">
+        <div class="comments-column">
+            <h2>Commentaires des abonnés</h2>
+            {% if comments is not empty %}
+                <div class="rating-summary">
+                    <strong>Note globale :</strong>
+                    <span class="rating-stars" aria-label="Note globale : {{ averageRating }} sur 5">
+                        {% for star in 1..5 %}{% if star <= averageRating %}★{% elseif star - averageRating == 0.5 %}<span class="star-half">★</span>{% else %}☆{% endif %}{% endfor %}
+                    </span>
+                    <small>Calculée sur {{ comments|length }} commentaire{{ comments|length == 1 ? '' : 's' }}</small>
+                </div>
+                {% for comment in comments %}
+                    <article class="comment-card">
+                        <div class="comment-heading">
+                            <span class="comment-avatar">
+                                {% if comment.user.avatar %}
+                                    <img src="{{ comment.user.avatar }}" alt="">
+                                {% else %}
+                                    <span class="comment-avatar-placeholder" aria-hidden="true">{{ comment.user.firstName|first|upper }}</span>
+                                {% endif %}
+                            </span>
+                            <strong>{{ comment.createdAt|date('d/m/Y') }} - {{ comment.user.fullName }}</strong>
+                        </div>
+                        <div class="comment-rating">
+                            <span>Evaluation de {{ comment.user.fullName }} :</span>
+                            <span class="stars" aria-label="Note : {{ comment.rating }} sur 5">{% for star in 1..5 %}{{ star <= comment.rating ? '★' : '☆' }}{% endfor %}</span>
+                        </div>
+                        <p>{{ comment.content|nl2br }}</p>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p class="muted-copy">Aucun commentaire pour le moment. Soyez la première personne à partager votre avis.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="tab-panel" id="panel-write-comment" role="tabpanel" aria-labelledby="tab-write-comment" hidden>
+        <div class="comments-column">
+            {% if app.user and not hasCommented %}<div class="comment-form-wrap"><h3>Votre avis compte.</h3>{{ form_start(commentForm, {action: path('course_add_comment', {slug: course.slug})}) }}{{ form_widget(commentForm) }}<button class="button button-dark" type="submit">Publier mon avis ↗</button>{{ form_end(commentForm) }}</div>{% elseif not app.user %}<div class="comment-form-wrap"><h3>Votre avis compte.</h3><p class="muted-copy"><a href="{{ path('app_login') }}">Connectez-vous</a> pour partager votre expérience avec cette formation.</p></div>{% else %}<p class="muted-copy">Vous avez déjà partagé votre avis sur cette formation.</p>{% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

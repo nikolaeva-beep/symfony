@@ -1,0 +1,9 @@
+<nav class="admin-nav" aria-label="Menu administrateur">
+    <a class="{{ app.request.attributes.get('_route') == 'admin_index' ? 'active' : '' }}" href="{{ path('admin_index') }}"><span aria-hidden="true">▦</span>Dashboard</a>
+    <a class="{{ app.request.attributes.get('_route') starts with 'admin_course' or app.request.attributes.get('_route') == 'admin_courses' ? 'active' : '' }}" href="{{ path('admin_courses') }}"><span aria-hidden="true">▤</span>Formations</a>
+    <a class="{{ app.request.attributes.get('_route') starts with 'admin_category' ? 'active' : '' }}" href="{{ path('admin_category_index') }}"><span aria-hidden="true">▧</span>Catégories</a>
+    <a class="{{ app.request.attributes.get('_route') starts with 'admin_level' ? 'active' : '' }}" href="{{ path('admin_level_index') }}"><span aria-hidden="true">◈</span>Niveaux</a>
+    <a class="{{ app.request.attributes.get('_route') starts with 'admin_user' or app.request.attributes.get('_route') == 'admin_users' ? 'active' : '' }}" href="{{ path('admin_users') }}"><span aria-hidden="true">♙</span>Membres</a>
+    <a class="{{ app.request.attributes.get('_route') starts with 'admin_comment' or app.request.attributes.get('_route') == 'admin_comments' ? 'active' : '' }}" href="{{ path('admin_comments') }}"><span aria-hidden="true">◷</span>Avis</a>
+    <a class="{{ app.request.attributes.get('_route') starts with 'admin_news' or app.request.attributes.get('_route') == 'admin_news' ? 'active' : '' }}" href="{{ path('admin_news') }}"><span aria-hidden="true">▧</span>Actualités</a>
+</nav>

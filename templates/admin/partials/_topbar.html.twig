@@ -1,0 +1,11 @@
+<header class="admin-topbar">
+    <div><span class="eyebrow">ATELIER · GESTION</span><strong>{{ sectionName }}</strong></div>
+    <div class="admin-profile">
+        {% if app.user.avatar %}
+            <img src="{{ app.user.avatar }}" alt="">
+        {% else %}
+            <span>{{ app.user.firstName|first|upper }}</span>
+        {% endif %}
+        <div><strong>{{ app.user.fullName }}</strong><small>Administrateur</small></div>
+    </div>
+</header>

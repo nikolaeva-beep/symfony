@@ -1,0 +1,9 @@
+{% if pages > 1 %}
+    <nav class="pagination" aria-label="Pagination">
+        {% if page > 1 %}<a href="{{ path(route, query|merge({page: page - 1})) }}" aria-label="Page précédente">←</a>{% endif %}
+        {% for number in 1..pages %}
+            {% if number == page %}<span class="current-page">{{ number }}</span>{% else %}<a href="{{ path(route, query|merge({page: number})) }}">{{ number }}</a>{% endif %}
+        {% endfor %}
+        {% if page < pages %}<a href="{{ path(route, query|merge({page: page + 1})) }}" aria-label="Page suivante">→</a>{% endif %}
+    </nav>
+{% endif %}

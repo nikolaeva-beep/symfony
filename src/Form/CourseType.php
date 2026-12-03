@@ -9,6 +9,7 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -25,7 +26,10 @@ final class CourseType extends AbstractType
             ->add('summary', TextType::class, ['label' => 'Résumé'])
             ->add('description', TextareaType::class, ['label' => 'Description'])
             ->add('price', NumberType::class, ['label' => 'Prix (€)', 'scale' => 2])
-            ->add('duration', TextType::class, ['label' => 'Durée'])
+            ->add('duration', IntegerType::class, [
+                'label' => 'Durée (heures)',
+                'attr' => ['min' => 0, 'step' => 1],
+            ])
             ->add('category', EntityType::class, ['class' => Category::class, 'choice_label' => 'name', 'label' => 'Catégorie'])
             ->add('level', EntityType::class, ['class' => Level::class, 'choice_label' => 'name', 'label' => 'Niveau'])
             ->add('image', TextType::class, ['label' => "URL de l'image", 'required' => false, 'empty_data' => null])

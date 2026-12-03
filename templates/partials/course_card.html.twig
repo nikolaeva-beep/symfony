@@ -5,7 +5,7 @@
         {% if course.category %}<span class="card-tag">{{ course.category.name }}</span>{% endif %}
     </a>
     <div class="course-card-body">
-        <div class="course-meta"><span>{{ course.duration }}</span><span>{{ course.level ? course.level.name : 'Tous niveaux' }}</span></div>
+        <div class="course-meta"><span>{{ course.duration }} h</span><span>{{ course.level ? course.level.name : 'Tous niveaux' }}</span></div>
         <h3><a href="{{ path('course_show', {slug: course.slug}) }}">{{ course.title }}</a></h3>
         <p>{{ course.summary }}</p>
         <div class="course-card-bottom"><span class="course-price">{{ course.price == 0 ? 'Gratuit' : course.price ~ ' €' }}</span><a class="round-arrow" href="{{ path('course_show', {slug: course.slug}) }}" aria-label="Découvrir {{ course.title }}">↗</a></div>

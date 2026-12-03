@@ -14,7 +14,13 @@ final class PasswordChangeType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('plainPassword', RepeatedType::class, [
+        $builder
+            ->add('oldPassword', PasswordType::class, [
+                'mapped' => false,
+                'label' => 'Mot de passe actuel',
+                'constraints' => [new NotBlank()],
+            ])
+            ->add('plainPassword', RepeatedType::class, [
             'type' => PasswordType::class,
             'mapped' => false,
             'first_options' => ['label' => 'Nouveau mot de passe'],

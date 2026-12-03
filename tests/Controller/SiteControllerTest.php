@@ -469,7 +469,7 @@ final class SiteControllerTest extends WebTestCase
         self::assertNotNull(static::getContainer()->get(EntityManagerInterface::class)->getRepository(Level::class)->findOneBy(['name' => 'Avancé']));
     }
 
-    public function testAdministratorCanCreateCourseWithFractionalPriceAndTextDuration(): void
+    public function testAdministratorCanCreateCourseWithIntegerDuration(): void
     {
         $administrator = (new User())
             ->setFirstName('Alex')
@@ -487,7 +487,7 @@ final class SiteControllerTest extends WebTestCase
             'course[summary]' => 'Un résumé suffisamment long.',
             'course[description]' => 'Une description détaillée de ce parcours.',
             'course[price]' => '19.95',
-            'course[duration]' => 'Deux semaines',
+            'course[duration]' => '10',
             'course[category]' => (string) $this->category->getId(),
             'course[level]' => (string) $this->level->getId(),
         ]);
@@ -497,7 +497,36 @@ final class SiteControllerTest extends WebTestCase
         $course = static::getContainer()->get(EntityManagerInterface::class)->getRepository(Course::class)->findOneBy(['slug' => 'cours-special']);
         self::assertNotNull($course);
         self::assertSame(19.95, $course->getPrice());
-        self::assertSame('Deux semaines', $course->getDuration());
+        self::assertSame(10, $course->getDuration());
+    }
+
+    public function testAdministratorCannotCreateCourseWithNegativeDuration(): void
+    {
+        $administrator = (new User())
+            ->setFirstName('Alex')
+            ->setLastName('Admin')
+            ->setEmail('duration-admin@example.test')
+            ->setPassword('not-a-real-password')
+            ->setRoles(['ROLE_USER', 'ROLE_ADMIN']);
+        $this->entityManager->persist($administrator);
+        $this->entityManager->flush();
+        $this->client->loginUser($administrator);
+
+        $crawler = $this->client->request('GET', '/admin/courses/new');
+        $form = $crawler->selectButton('Enregistrer la formation ↗')->form([
+            'course[title]' => 'Cours durée négative',
+            'course[summary]' => 'Un résumé suffisamment long.',
+            'course[description]' => 'Une description détaillée de ce parcours.',
+            'course[price]' => '19.95',
+            'course[duration]' => '-1',
+            'course[category]' => (string) $this->category->getId(),
+            'course[level]' => (string) $this->level->getId(),
+        ]);
+        $this->client->submit($form);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('li', 'La durée doit être un nombre positif ou nul.');
+        self::assertNull($this->entityManager->getRepository(Course::class)->findOneBy(['slug' => 'cours-duree-negative']));
     }
 
     public function testAdministratorCanCreateAndDisableAnAccount(): void
@@ -652,6 +681,55 @@ final class SiteControllerTest extends WebTestCase
         self::assertStringStartsWith('/uploads/avatars/', $avatar);
         self::assertFileExists(dirname(__DIR__, 2).'/public'.$avatar);
         static::getContainer()->get(FileUploader::class)->remove($avatar);
+    }
+
+    public function testPasswordChangeRequiresTheCurrentPassword(): void
+    {
+        $member = (new User())
+            ->setFirstName('Nina')
+            ->setLastName('Martin')
+            ->setEmail('nina-password@example.test');
+        $member->setPassword(static::getContainer()->get(UserPasswordHasherInterface::class)->hashPassword($member, 'OldPassword123'));
+        $this->entityManager->persist($member);
+        $this->entityManager->flush();
+        $this->client->loginUser($member);
+
+        $crawler = $this->client->request('GET', '/profile/password');
+        $form = $crawler->selectButton('Enregistrer le mot de passe ↗')->form([
+            'password_change[oldPassword]' => 'WrongPassword123',
+            'password_change[plainPassword][first]' => 'NewPassword123',
+            'password_change[plainPassword][second]' => 'NewPassword123',
+        ]);
+        $this->client->submit($form);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('li', 'Le mot de passe actuel est incorrect.');
+    }
+
+    public function testMemberCanChangePasswordWithTheCurrentPassword(): void
+    {
+        $member = (new User())
+            ->setFirstName('Nina')
+            ->setLastName('Martin')
+            ->setEmail('nina-new-password@example.test');
+        $passwordHasher = static::getContainer()->get(UserPasswordHasherInterface::class);
+        $member->setPassword($passwordHasher->hashPassword($member, 'OldPassword123'));
+        $this->entityManager->persist($member);
+        $this->entityManager->flush();
+        $this->client->loginUser($member);
+
+        $crawler = $this->client->request('GET', '/profile/password');
+        $form = $crawler->selectButton('Enregistrer le mot de passe ↗')->form([
+            'password_change[oldPassword]' => 'OldPassword123',
+            'password_change[plainPassword][first]' => 'NewPassword123',
+            'password_change[plainPassword][second]' => 'NewPassword123',
+        ]);
+        $this->client->submit($form);
+
+        self::assertResponseRedirects('/profile');
+        $updatedMember = $this->entityManager->getRepository(User::class)->findOneBy(['email' => 'nina-new-password@example.test']);
+        self::assertNotNull($updatedMember);
+        self::assertTrue($passwordHasher->isPasswordValid($updatedMember, 'NewPassword123'));
     }
 
     public function testSuccessfulLoginUpdatesLastLogTimestamp(): void

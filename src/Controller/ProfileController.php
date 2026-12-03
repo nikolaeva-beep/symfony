@@ -60,10 +60,15 @@ final class ProfileController extends AbstractController
         $form = $this->createForm(PasswordChangeType::class)->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setPassword($passwordHasher->hashPassword($user, $form->get('plainPassword')->getData()));
-            $entityManager->flush();
-            $this->addFlash('success', 'Votre mot de passe a été modifié.');
-            return $this->redirectToRoute('profile_show');
+            $oldPassword = $form->get('oldPassword')->getData();
+            if (!is_string($oldPassword) || !$passwordHasher->isPasswordValid($user, $oldPassword)) {
+                $form->get('oldPassword')->addError(new FormError('Le mot de passe actuel est incorrect.'));
+            } else {
+                $user->setPassword($passwordHasher->hashPassword($user, $form->get('plainPassword')->getData()));
+                $entityManager->flush();
+                $this->addFlash('success', 'Votre mot de passe a été modifié.');
+                return $this->redirectToRoute('profile_show');
+            }
         }
 
         return $this->render('profile/password.html.twig', ['form' => $form]);

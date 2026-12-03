@@ -40,10 +40,10 @@ class Course
     #[Assert\PositiveOrZero]
     private float $price = 0.0;
 
-    #[ORM\Column(length: 60)]
+    #[ORM\Column(type: 'integer')]
     #[Assert\NotBlank]
-    #[Assert\Length(max: 60)]
-    private string $duration = '1';
+    #[Assert\PositiveOrZero(message: 'La durée doit être un nombre positif ou nul.')]
+    private int $duration = 1;
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Regex(pattern: '~^(?:https?://|/uploads/)[^\s]*$~i', message: 'Utilisez une URL HTTP(S) ou un fichier téléversé.')]
@@ -98,8 +98,8 @@ class Course
     public function setDescription(string $description): static { $this->description = $description; return $this; }
     public function getPrice(): float { return $this->price; }
     public function setPrice(float $price): static { $this->price = $price; return $this; }
-    public function getDuration(): string { return $this->duration; }
-    public function setDuration(string $duration): static { $this->duration = $duration; return $this; }
+    public function getDuration(): int { return $this->duration; }
+    public function setDuration(int $duration): static { $this->duration = $duration; return $this; }
     public function getImage(): ?string { return $this->image; }
     public function setImage(?string $image): static { $this->image = $image; return $this; }
     public function getProgram(): ?string { return $this->program; }

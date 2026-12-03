@@ -74,10 +74,10 @@ Objectifs du cours
 DESCRIPTION;
 
         $samples = [
-            ['Les bases du dessin au crayon', 'Maîtrisez le trait, les proportions et les valeurs.', $beginnerDrawingDescription, 79, '8 heures', 0],
-            ['Peindre avec les couleurs', 'Comprendre les mélanges, les contrastes et les harmonies.', 'Explorez les matières, construisez une palette personnelle et réalisez vos premières toiles.', 99, '12 heures', 1],
-            ['Illustration de personnages', 'Inventez des personnages expressifs et cohérents.', 'Construisez une silhouette, des expressions, des poses et un univers graphique original.', 69, '6 heures', 2],
-            ['Croquer les paysages urbains', 'Dessinez rues, bâtiments et scènes de vie.', 'Apprenez la perspective, les détails architecturaux et les compositions vivantes.', 89, '10 heures', 3],
+            ['Les bases du dessin au crayon', 'Maîtrisez le trait, les proportions et les valeurs.', $beginnerDrawingDescription, 79, 8, 0],
+            ['Peindre avec les couleurs', 'Comprendre les mélanges, les contrastes et les harmonies.', 'Explorez les matières, construisez une palette personnelle et réalisez vos premières toiles.', 99, 12, 1],
+            ['Illustration de personnages', 'Inventez des personnages expressifs et cohérents.', 'Construisez une silhouette, des expressions, des poses et un univers graphique original.', 69, 6, 2],
+            ['Croquer les paysages urbains', 'Dessinez rues, bâtiments et scènes de vie.', 'Apprenez la perspective, les détails architecturaux et les compositions vivantes.', 89, 10, 3],
         ];
 
         foreach ($samples as [$title, $summary, $description, $price, $duration, $categoryIndex]) {
